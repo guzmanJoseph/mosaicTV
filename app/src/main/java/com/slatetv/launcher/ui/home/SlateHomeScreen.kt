@@ -43,11 +43,15 @@ import com.slatetv.launcher.weather.CurrentWeather
 import kotlinx.coroutines.delay
 import java.time.LocalDateTime
 
-private enum class Screen { Home, Settings, Inputs, Appearance, ThemePicker, ThemePreview }
+private enum class Screen { Home, Settings, Apps, Inputs, Appearance, ThemePicker, ThemePreview }
 
 @Composable
 fun SlateHomeScreen(
     favoriteApps: List<HomeAppItem>,
+    availableApps: List<LaunchableApp>,
+    selectedPackages: List<String>,
+    onAppSelectionChanged: (List<String>) -> Unit,
+    onRestoreDefaultApps: () -> Unit,
     currentTime: LocalDateTime,
     weather: CurrentWeather?,
     weatherMessage: String,
@@ -69,7 +73,7 @@ fun SlateHomeScreen(
         screen = when (screen) {
             Screen.ThemePreview -> Screen.ThemePicker
             Screen.ThemePicker -> Screen.Appearance
-            Screen.Appearance, Screen.Inputs -> Screen.Settings
+            Screen.Appearance, Screen.Inputs, Screen.Apps -> Screen.Settings
             Screen.Settings -> Screen.Home
             Screen.Home -> Screen.Home
         }
@@ -115,8 +119,15 @@ fun SlateHomeScreen(
             )
             Screen.Settings -> SettingsHome(
                 onAppearance = { screen = Screen.Appearance },
+                onApps = { screen = Screen.Apps },
                 onInputs = { screen = Screen.Inputs },
                 onLeave = { screen = Screen.Home },
+            )
+            Screen.Apps -> AppSelectionScreen(
+                apps = availableApps,
+                selectedPackages = selectedPackages,
+                onSelectionChanged = onAppSelectionChanged,
+                onRestoreDefault = onRestoreDefaultApps,
             )
             Screen.Inputs -> InputsScreen { screen = Screen.Settings }
             Screen.Appearance -> AppearanceSettings(

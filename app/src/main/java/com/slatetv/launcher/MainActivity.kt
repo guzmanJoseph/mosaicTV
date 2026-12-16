@@ -14,6 +14,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import com.slatetv.launcher.apps.InstalledAppsRepository
 import com.slatetv.launcher.apps.HomeAppCatalog
+import com.slatetv.launcher.apps.HomeAppPreferences
 import com.slatetv.launcher.ui.home.themes.TerminalBoot
 import android.view.KeyEvent
 import com.slatetv.launcher.apps.LaunchableApp
@@ -63,6 +64,7 @@ class MainActivity : ComponentActivity() {
         val profile = LauncherProfile.load(assets)
         setContent {
             var installedApps by remember { mutableStateOf<List<LaunchableApp>?>(null) }
+            var selectedPackages by remember { mutableStateOf(HomeAppPreferences.load(this@MainActivity)) }
             var currentTime by remember { mutableStateOf(LocalDateTime.now()) }
             var activeTheme by remember { mutableStateOf(initialTheme) }
             var themeOptions by remember { mutableStateOf(initialOptions) }
@@ -109,7 +111,23 @@ class MainActivity : ComponentActivity() {
                     return@CompositionLocalProvider
                 }
                 SlateHomeScreen(
-                    favoriteApps = remember(installedApps) { installedApps?.let(HomeAppCatalog::createItems).orEmpty() },
+                    favoriteApps = remember(installedApps, selectedPackages) {
+                        installedApps?.let { HomeAppCatalog.createItems(it, selectedPackages) }.orEmpty()
+                    },
+                    availableApps = remember(installedApps) {
+                        HomeAppCatalog.availableApps(installedApps.orEmpty())
+                    },
+                    selectedPackages = remember(installedApps, selectedPackages) {
+                        selectedPackages ?: HomeAppCatalog.defaultSelectedPackages(installedApps.orEmpty())
+                    },
+                    onAppSelectionChanged = { packages ->
+                        selectedPackages = packages
+                        HomeAppPreferences.save(this@MainActivity, packages)
+                    },
+                    onRestoreDefaultApps = {
+                        selectedPackages = null
+                        HomeAppPreferences.restoreDefault(this@MainActivity)
+                    },
                     currentTime = currentTime,
                     weather = weather,
                     weatherMessage = weatherMessage,

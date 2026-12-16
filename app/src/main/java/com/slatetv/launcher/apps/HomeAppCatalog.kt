@@ -21,14 +21,30 @@ object HomeAppCatalog {
         "ESPN",
     )
 
-    fun createItems(installedApps: List<LaunchableApp>): List<HomeAppItem> =
-        preferredLabels.map { label ->
+    fun createItems(
+        installedApps: List<LaunchableApp>,
+        selectedPackageNames: List<String>? = null,
+    ): List<HomeAppItem> {
+        if (selectedPackageNames != null) {
+            return selectedPackageNames.mapNotNull { packageName ->
+                installedApps.firstOrNull { it.packageName == packageName }
+                    ?.let { HomeAppItem(it.label, it) }
+            }
+        }
+        return preferredLabels.map { label ->
             if (label == "ESPN") {
                 val espn = installedApps.firstOrNull { it.packageName == ESPN_TV }
                     ?: installedApps.firstOrNull { it.packageName == ESPN_PLAY }
                 HomeAppItem(label, espn, offerInstall = espn == null)
             } else HomeAppItem(label, installedApps.firstOrNull { matches(label, it.label) })
         }
+    }
+
+    fun defaultSelectedPackages(installedApps: List<LaunchableApp>): List<String> =
+        createItems(installedApps).mapNotNull { it.installedApp?.packageName }.distinct()
+
+    fun availableApps(installedApps: List<LaunchableApp>): List<LaunchableApp> =
+        installedApps.distinctBy { it.packageName }.sortedBy { it.label.lowercase() }
 
     private fun matches(preferred: String, installed: String): Boolean {
         val normalized = installed.lowercase().filter(Char::isLetterOrDigit)
