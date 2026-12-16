@@ -18,16 +18,11 @@ A simple home screen for Fire TV and Android TV. Pick a two-row app grid or a mi
 
 **Works on** Android TV 8.0 or newer and Android-based Fire TV devices that support APK installation (API 26+). Apple TV, Roku and non-Android Fire TVs are unsupported.
 
-## Try the newer app selection screen
+## What's new in v1.1.0
 
-The current source on `main` includes **Settings → Apps**, where you can choose which installed TV apps appear on Home. The prebuilt APK in Releases is still v1.0.0. To try the newer source version now:
+The latest release adds **Settings → Apps**, where you can choose up to eight installed TV apps to show on Home. Your choices save automatically, and you can restore the default lineup.
 
-1. [Download the latest source ZIP](https://github.com/guzmanJoseph/mosaicTV/archive/refs/heads/main.zip) and extract it.
-2. Open the extracted `mosaicTV-main` folder in Android Studio and wait for Gradle sync to finish.
-3. Choose **Build → Build Bundle(s) / APK(s) → Build APK(s)**.
-4. Android Studio creates `app/build/outputs/apk/debug/app-debug.apk`. Copy that APK to your TV and install it.
-
-A source-built APK uses a different signing key from the v1.0.0 release. If v1.0.0 is installed, uninstall it before installing the source build; uninstalling erases mosaicTV's saved settings. The v1.0.0 release remains available on the [Releases page](https://github.com/guzmanJoseph/mosaicTV/releases).
+**Installing over v1.0.0:** v1.1.0 uses a new signing key. Uninstall v1.0.0 before installing v1.1.0; uninstalling clears mosaicTV's saved settings. The v1.0.0 APK remains available on the [Releases page](https://github.com/guzmanJoseph/mosaicTV/releases). Future updates signed with the v1.1.0 key can install over v1.1.0 normally.
 
 ## Install on Fire TV or Fire TV Stick
 
@@ -60,7 +55,7 @@ If your Fire TV supports it, you can enable mosaicTV's optional home redirect un
 
 - **Choose your layout.** Open **Settings → Appearance → Home Screen Theme**. Highlight **App Grid** or **Terminal** and press **OK** to save.
 - **Open an app.** Use the arrow buttons to move, **OK** to select, and **Back** to return. Streaming apps and subscriptions are separate.
-- **Update mosaicTV.** Install an official release over the previous official release to keep your preferences. A source-built APK has a different signing key; see [Try the newer app selection screen](#try-the-newer-app-selection-screen) if you want to install that build.
+- **Update mosaicTV.** Install new official releases over v1.1.0 to keep your preferences. When moving from v1.0.0 to v1.1.0, uninstall v1.0.0 first; see [What's new in v1.1.0](#whats-new-in-v110).
 
 ### Make mosaicTV open at startup
 
@@ -99,6 +94,7 @@ If startup does not work, open mosaicTV from **Your Apps**. Amazon Home remains 
 | I downloaded a ZIP file | Open [Releases](https://github.com/guzmanJoseph/mosaicTV/releases), expand **Assets**, and select **mosaicTV.apk**. The ZIP contains source code. |
 | The download link gives a 404 | Check [Releases](https://github.com/guzmanJoseph/mosaicTV/releases) for an APK. If it's missing, [report it here](https://github.com/guzmanJoseph/mosaicTV/issues). |
 | The TV blocks installation | Check the device requirements above and the installation permission for the app that opened the APK. Menu names vary by model. |
+| Installation reports a signature conflict | Uninstall v1.0.0 before installing v1.1.0. This clears mosaicTV's saved settings. |
 | I can't see mosaicTV in Accessibility | Open it once from Your Apps, or use the ADB steps above. |
 | A tile says Unavailable | Install the corresponding streaming app from your TV's app store, then reopen mosaicTV. |
 | Amazon Home still appears after reboot | Confirm the ADB commands completed, the service is installed, and restart once more. Fire OS may restrict startup on some devices. |
