@@ -33,7 +33,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 @Composable
-fun SettingsHome(onAppearance: () -> Unit, onInputs: () -> Unit, onLeave: () -> Unit) {
+fun SettingsHome(onAppearance: () -> Unit, onApps: () -> Unit, onInputs: () -> Unit, onLeave: () -> Unit) {
     val context = androidx.compose.ui.platform.LocalContext.current
     val appearanceFocus = remember { FocusRequester() }
     LaunchedEffect(Unit) { appearanceFocus.requestFocus() }
@@ -43,6 +43,8 @@ fun SettingsHome(onAppearance: () -> Unit, onInputs: () -> Unit, onLeave: () -> 
         Spacer(Modifier.height(26.dp))
         SettingsNavigationCard("Appearance", "Home screen theme and motion", onAppearance,
             modifier = Modifier.focusRequester(appearanceFocus))
+        Spacer(Modifier.height(14.dp))
+        SettingsNavigationCard("Apps", "Choose which installed apps appear on Home", onApps)
         Spacer(Modifier.height(14.dp))
         SettingsNavigationCard("Inputs", "View TV inputs and connected controls", onInputs)
         if (android.os.Build.MANUFACTURER.equals("Amazon", ignoreCase = true)) {
@@ -132,4 +134,3 @@ private fun ToggleSettingRow(title: String, description: String, checked: Boolea
         }
     }
 }
-
