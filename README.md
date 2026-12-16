@@ -18,6 +18,17 @@ A simple home screen for Fire TV and Android TV. Pick a two-row app grid or a mi
 
 **Works on** Android TV 8.0 or newer and Android-based Fire TV devices that support APK installation (API 26+). Apple TV, Roku and non-Android Fire TVs are unsupported.
 
+## Try the newer app selection screen
+
+The current source on `main` includes **Settings → Apps**, where you can choose which installed TV apps appear on Home. The prebuilt APK in Releases is still v1.0.0. To try the newer source version now:
+
+1. [Download the latest source ZIP](https://github.com/guzmanJoseph/mosaicTV/archive/refs/heads/main.zip) and extract it.
+2. Open the extracted `mosaicTV-main` folder in Android Studio and wait for Gradle sync to finish.
+3. Choose **Build → Build Bundle(s) / APK(s) → Build APK(s)**.
+4. Android Studio creates `app/build/outputs/apk/debug/app-debug.apk`. Copy that APK to your TV and install it.
+
+A source-built APK uses a different signing key from the v1.0.0 release. If v1.0.0 is installed, uninstall it before installing the source build; uninstalling erases mosaicTV's saved settings. The v1.0.0 release remains available on the [Releases page](https://github.com/guzmanJoseph/mosaicTV/releases).
+
 ## Install on Fire TV or Fire TV Stick
 
 You can install mosaicTV with just your Fire TV remote.
@@ -49,7 +60,7 @@ If your Fire TV supports it, you can enable mosaicTV's optional home redirect un
 
 - **Choose your layout.** Open **Settings → Appearance → Home Screen Theme**. Highlight **App Grid** or **Terminal** and press **OK** to save.
 - **Open an app.** Use the arrow buttons to move, **OK** to select, and **Back** to return. Streaming apps and subscriptions are separate.
-- **Update mosaicTV.** Download the latest APK from this page and install it over your existing release. Keep the app installed to retain your preferences.
+- **Update mosaicTV.** Install an official release over the previous official release to keep your preferences. A source-built APK has a different signing key; see [Try the newer app selection screen](#try-the-newer-app-selection-screen) if you want to install that build.
 
 ### Make mosaicTV open at startup
 
